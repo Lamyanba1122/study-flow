@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyFlow - Student Study Planner</title>
+  <meta name="description" content="Plan subjects, tasks and exams in one place. Free, no sign-up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="logo">StudyFlow</a>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#planner">Planner</a>
+      <a href="#coming">Coming Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Know what's due<br>before it's due.</h1>
+          <p>Add your subjects, drop in tasks and exam dates, and see what needs you today. Everything stays in your browser.</p>
+          <a class="btn" href="#planner">Add your first task</a>
+          <a class="btn ghost" href="#dashboard">See dashboard</a>
+        </div>
+        <img class="hero-img" src="hero.svg" alt="A study planner with a checklist, an exam calendar and a pencil" width="520" height="440">
+      </div>
+      <div class="features">
+        <article><h3>Subjects</h3><p>One card per subject, with its own colour and progress bar.</p></article>
+        <article><h3>Planner</h3><p>Add tasks with due dates, tick them off, filter by subject.</p></article>
+        <article><h3>Coming Up</h3><p>Exams and deadlines sorted by days left, so nothing sneaks up.</p></article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+      <h2>Dashboard</h2>
+      <div class="stats">
+        <div class="stat"><b id="statTotal">0</b><span>Tasks</span></div>
+        <div class="stat"><b id="statDone">0</b><span>Done</span></div>
+        <div class="stat"><b id="statOver">0</b><span>Overdue</span></div>
+        <div class="stat ring"><b id="statPct">0%</b><span>Complete</span></div>
+      </div>
+      <h3>Due today</h3>
+      <ul class="list" id="todayList"></ul>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="subjects" class="view">
+      <h2>Subjects</h2>
+      <form id="subjectForm" class="inline-form">
+        <input id="subjectName" placeholder="New subject, e.g. Physics" maxlength="30" required>
+        <input id="subjectColor" type="color" value="#2f6fed" aria-label="Subject colour">
+        <button class="btn" type="submit">Add subject</button>
+      </form>
+      <div class="cards" id="subjectCards"></div>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="planner" class="view">
+      <h2>Planner</h2>
+      <form id="taskForm" class="task-form">
+        <input id="taskTitle" placeholder="What do you need to do?" maxlength="80" required>
+        <select id="taskSubject" aria-label="Subject" required></select>
+        <input id="taskDate" type="date" required aria-label="Due date">
+        <select id="taskType" aria-label="Type">
+          <option value="task">Task</option>
+          <option value="exam">Exam</option>
+        </select>
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <div class="filters" id="filters"></div>
+      <ul class="list" id="taskList"></ul>
+    </section>
+
+    <!-- COMING UP -->
+    <section id="coming" class="view">
+      <h2>Coming Up</h2>
+      <p class="muted">Next 14 days, soonest first.</p>
+      <div class="cards" id="comingCards"></div>
+    </section>
+  </main>
+
+  <footer>Built with HTML, CSS and JavaScript. Data is saved only on this device.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
